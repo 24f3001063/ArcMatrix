@@ -1,0 +1,84 @@
+@import url("https://api.fontshare.com/v2/css?f[]=satoshi@400,500,600,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-cormorant: "Cormorant Garamond";
+  --font-satoshi: "Satoshi";
+  --font-inter: "Inter";
+  --linen: #f1e9dd;
+  --carbon: #1e1e1e;
+  --cherry: #5a000b;
+  --camel: #b89b72;
+  --parchment: #f6efe5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--linen);
+  color: var(--carbon);
+  font-family: var(--font-inter), Inter, Arial, sans-serif;
+  letter-spacing: 0;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  z-index: 50;
+  background-image:
+    radial-gradient(rgba(30, 30, 30, 0.28) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(30, 30, 30, 0.18) 0.55px, transparent 0.55px);
+  background-position:
+    0 0,
+    12px 12px;
+  background-size:
+    24px 24px,
+    28px 28px;
+}
+
+::selection {
+  background: var(--cherry);
+  color: var(--linen);
+}
+
+.editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.hairline {
+  border-color: rgba(30, 30, 30, 0.08);
+}
+
+.paper-card {
+  background: var(--parchment);
+  border: 1px solid rgba(30, 30, 30, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+}
+
+.state-line {
+  background: linear-gradient(90deg, rgba(90, 0, 11, 0.98), rgba(184, 155, 114, 0.58));
+}
+
+@media (max-width: 768px) {
+  .editorial-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
